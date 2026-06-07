@@ -1,0 +1,120 @@
+openapi: 3.0.0
+info:
+  title: API Gestión de Alumnos
+  version: 1.0.0
+paths:
+    /api/students/{id}:
+      get:
+        summary: Obtener un alumno
+        parameters:
+          - name: id
+            in: path
+            required: true
+            schema:
+              type: integer
+        responses:
+          '200':
+            description: "Se ha entregado el usuario solicitado"
+            content:
+              application/vnd.api+json:
+                schema:
+                  $ref: "#/components/schemas/Student"
+
+      put:
+      patch:
+        summary: Modificar todos los datos del alumno especificado
+        parameters:
+          - $ref: "#/components/parameters/Id"
+        requestBody:
+          required: true
+          content:
+            application/vnd.api+json:
+              schema:
+                $ref: '#/components/schemas/Student'
+        responses:
+          '200':
+            description: Se ha modificado todos los datos del alumno indicado
+            content:
+              application/vnd.api+json:
+                schema:
+                  $ref: "#/components/schemas/Student"
+      delete:
+        summary: eliminar al alumno especificado
+        parameters:
+          - $ref: "#/components/parameters/Id"
+        responses:
+          '204':
+            description: Se ha eliminado el alumno indicado
+            content:
+              application/vnd.api+json:
+                schema:
+                  $ref: "#/components/schemas/Student"
+    /api/students:
+      get:
+        summary: Obtener un listado de alumnos
+        responses:
+          '200':
+            description: "Se ha entregado el listado de alumnos"
+            content:
+              application/vnd.api+json:
+                schema:
+                  $ref: "#/components/schemas/Student"
+      post:
+        summary: Crear un alumno
+        requestBody:
+          required: true
+          content:
+            application/vnd.api+json:
+              schema:
+                $ref: '#/components/schemas/Student'
+        responses:
+          '200':
+            description: Se ha modificado todos los datos del alumno indicado
+            content:
+              application/vnd.api+json:
+                schema:
+                  $ref: "#/components/schemas/Student"
+
+components:
+  parameters:
+     Id:
+      name: id
+      in: path
+      required: true
+      schema:
+        type: integer
+
+  schemas:
+    Student:
+      type: object
+      required:
+        - data
+      properties:
+        data:
+          type: object
+          required:
+            - type
+            - attributes
+          properties:
+            type:
+              type: string
+              example: students
+            attributes:
+              type: object
+              required:
+                - name
+                - email
+                - age
+              properties:
+                name:
+                  type: string
+                  example: Juan Pérez
+
+                email:
+                  type: string
+                  format: email
+                  example: juan@ejemplo.com
+
+                age:
+                  type: int
+                  example: 25
